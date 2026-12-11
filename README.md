@@ -26,3 +26,6 @@ poverty +0.58.
 - Short sleep is not a diagnosis of insomnia.
 - Sleep data is from 2022 (PLACES 2025 release); ACS is 2018-2022.
 - Not yet built: load-history tables, scheduled refresh, deployment.
+
+## Dashboard
+![Dashboard](docs/dashboard.png)
