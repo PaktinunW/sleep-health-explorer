@@ -1,0 +1,8 @@
+name: insomnia
+version: "1.0"
+profile: insomnia
+models:
+  insomnia:
+    +materialized: table
+    staging:
+      +materialized: view

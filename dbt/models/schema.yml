@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: dim_geography
+    columns:
+      - name: geo_key
+        data_tests: [not_null, unique]
+      - name: geoid
+        data_tests: [not_null, unique]
+  - name: dim_metric
+    columns:
+      - name: metric_key
+        data_tests: [not_null, unique]
+  - name: dim_segment
+    columns:
+      - name: segment_key
+        data_tests: [not_null, unique]
+  - name: fact_observation
+    columns:
+      - name: geo_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_geography')
+                field: geo_key
+      - name: metric_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_metric')
+                field: metric_key
+      - name: segment_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_segment')
+                field: segment_key
