@@ -23,13 +23,13 @@ def percent(part, whole):
         return None
     return round(100 * sum(part) / whole, 1)
 
-with open(latest("places"), encoding="utf-8-sig", newline="") as f:
-    rows = [r for r in csv.DictReader(f) if r["datavaluetypeid"] == "AgeAdjPrv"]
+with open(latest("places_us"), encoding="utf-8-sig", newline="") as f:
+    rows = [r for r in csv.DictReader(f) if r["datavaluetypeid"] == "AgeAdjPrv" and len(r["locationid"]) == 5]
 sleep = {r["locationid"]: r for r in rows}
-if len(sleep) != len(rows) or len(rows) != 14:
-    raise SystemExit(f"Expected one age-adjusted row for 14 counties, got {len(rows)} rows")
+if len(sleep) != len(rows) or len(rows) < 3000:
+    raise SystemExit(f"Expected one age-adjusted row per county, 3000+, got {len(rows)} rows")
 
-header, *data = json.loads(latest("acs").read_text(encoding="utf-8"))
+header, *data = json.loads(latest("acs2022_us").read_text(encoding="utf-8"))
 acs = {d["state"] + d["county"]: d for d in (dict(zip(header, row)) for row in data)}
 
 table = []
@@ -49,6 +49,7 @@ for geoid, s in sorted(sleep.items()):
         "poverty_pct": percent([get("B17001_002E")], get("B17001_001E")),
         "bachelors_plus_pct": percent([get(f"B15003_0{n}E") for n in (22, 23, 24, 25)], get("B15003_001E")),
         "acs_matched": "yes" if a else "no",
+        "state": s["stateabbr"],
     })
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -57,4 +58,7 @@ with open(OUT, "w", encoding="utf-8-sig", newline="") as f:
     writer.writeheader()
     writer.writerows(table)
 matched = sum(r["acs_matched"] == "yes" for r in table)
+missing = sum(r["short_sleep_pct"] == "" for r in table)
+unmatched = [f"{r['county']} {r['state']}" for r in table if r["acs_matched"] == "no"]
+print(f"No sleep estimate: {missing}. Unmatched with ACS: {len(unmatched)} {unmatched[:10]}")
 print(f"Saved {OUT}: {len(table)} counties, {matched} matched with ACS")

@@ -1,9 +1,4 @@
-"""Download raw Massachusetts snapshots: CDC PLACES, Census ACS and county boundaries.
-
-Setup:  pip install requests
-        export CENSUS_API_KEY=your_key      (PowerShell: $env:CENSUS_API_KEY="your_key")
-Run:    python acquire.py
-"""
+"""Download raw US county snapshots: CDC PLACES, Census ACS and county boundaries."""
 import csv
 import hashlib
 import io
@@ -64,31 +59,31 @@ def main():
 
     # 1. CDC PLACES, 2025 release
     url = "https://data.cdc.gov/resource/swc5-untb.csv"
-    params = {"stateabbr": "MA", "measureid": "SLEEP", "$limit": 5000}
+    params = {"measureid": "SLEEP", "$limit": 50000}
     content = fetch("places", url, params)
     rows = list(csv.DictReader(io.StringIO(content.decode("utf-8-sig"))))
-    counties = {row["locationid"] for row in rows}
-    if len(counties) != 14:
-        raise SystemExit(f"places: expected 14 MA counties, got {len(counties)}")
-    save("places_ma_sleep", ".csv", content, requests.Request("GET", url, params=params).prepare().url)
+    counties = {row["locationid"] for row in rows if len(row["locationid"]) == 5}
+    if len(counties) < 3000:
+        raise SystemExit(f"places: expected 3000+ US counties, got {len(counties)}")
+    save("places_us_sleep", ".csv", content, requests.Request("GET", url, params=params).prepare().url)
 
     # 2. Census ACS 5-year: estimates (E) and margins of error (M)
     url = f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5"
     fields = ["NAME"] + [v + s for v in ACS_VARS for s in ("E", "M")]
-    params = {"get": ",".join(fields), "for": "county:*", "in": "state:25"}
+    params = {"get": ",".join(fields), "for": "county:*"}
     content = fetch("acs", url, {**params, "key": key})
     try:
         table = json.loads(content)
     except ValueError:
         raise SystemExit("acs: response was not JSON. Check your API key.")
-    if len(table) - 1 != 14:
-        raise SystemExit(f"acs: expected 14 MA counties, got {len(table) - 1}")
+    if len(table) - 1 < 3000:
+        raise SystemExit(f"acs: expected 3000+ US counties, got {len(table) - 1}")
     # The saved URL leaves out the key.
-    save(f"acs{ACS_YEAR}_ma", ".json", content, requests.Request("GET", url, params=params).prepare().url)
+    save(f"acs{ACS_YEAR}_us", ".json", content, requests.Request("GET", url, params=params).prepare().url)
 
-    # 3. County boundaries (national file; filter STATEFP == "25" later)
-    url = f"https://www2.census.gov/geo/tiger/GENZ{ACS_YEAR}/shp/cb_{ACS_YEAR}_us_county_500k.zip"
-    save(f"counties_{ACS_YEAR}", ".zip", fetch("boundaries", url), url)
+    # 3. County boundaries, simplified so the national map stays fast
+    url = f"https://www2.census.gov/geo/tiger/GENZ{ACS_YEAR}/shp/cb_{ACS_YEAR}_us_county_20m.zip"
+    save(f"us_counties_{ACS_YEAR}", ".zip", fetch("boundaries", url), url)
 
 
 if __name__ == "__main__":
