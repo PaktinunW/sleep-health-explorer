@@ -27,3 +27,5 @@ bachelor's degree or higher -0.49. Exploratory only.
 
 ## Dashboard
 ![Dashboard](docs/dashboard.png)
+
+**Live demo:** https://sleep-health-explorer.onrender.com (free tier, first load may take about a minute)
