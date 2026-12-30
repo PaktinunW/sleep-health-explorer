@@ -1,0 +1,27 @@
+-- REVIEW ONLY. No executable statements. Do not enable without separate approval.
+-- Owner reports SLEEP_DEV_RUN_RM already attached. Do not recreate or reattach.
+-- Proposed separate change, only after explicit approval:
+-- ALTER WAREHOUSE SLEEP_DEV_WH SET ENABLE_QUERY_ACCELERATION = FALSE;
+-- SHOW WAREHOUSES LIKE 'SLEEP_DEV_WH%';
+-- Verify acceleration false, monitor unchanged, auto-resume false, Standard
+-- suspended, backup disabled. A scale factor of zero would remove the limit.
+-- ACCOUNTADMIN must confirm trial balance, expiry, and available monitoring features.
+-- If the name exists or a monitor is already attached, stop for review.
+-- SHOW RESOURCE MONITORS;
+-- SHOW WAREHOUSES LIKE 'SLEEP_DEV_WH%';
+--
+-- Proposed non-resetting allocation for the Standard development warehouse only.
+-- No automatic resume. Trigger at half of one credit to leave a buffer for lag.
+-- CREATE RESOURCE MONITOR SLEEP_DEV_RUN_RM
+--   WITH CREDIT_QUOTA = 1
+--        FREQUENCY = NEVER
+--        START_TIMESTAMP = IMMEDIATELY
+--   TRIGGERS ON 50 PERCENT DO SUSPEND_IMMEDIATE;
+--
+-- Confirm creation and available quota before separately approved attachment.
+-- SHOW RESOURCE MONITORS LIKE 'SLEEP_DEV_RUN_RM';
+-- ALTER WAREHOUSE SLEEP_DEV_WH SET RESOURCE_MONITOR = SLEEP_DEV_RUN_RM;
+-- SHOW WAREHOUSES LIKE 'SLEEP_DEV_WH%';
+-- SHOW RESOURCE MONITORS LIKE 'SLEEP_DEV_RUN_RM';
+-- Stop unless the monitor is attached, auto_resume is false, the Standard
+-- warehouse is SUSPENDED and the Adaptive backup is DISABLED.

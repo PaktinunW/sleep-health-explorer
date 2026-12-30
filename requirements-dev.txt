@@ -1,0 +1,3 @@
+-r requirements-analysis.txt
+ruff==0.17.8
+playwright==1.66.1

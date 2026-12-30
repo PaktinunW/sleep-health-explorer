@@ -6,3 +6,14 @@ dbt/logs/
 dbt/.user.yml
 logs/
 .env
+.venv/
+.env.*
+!.env.example
+*.pem
+*.p8
+*.key
+artifacts/
+.private/
+.venv-*/
+**/profiles.yml
+**/.user.yml

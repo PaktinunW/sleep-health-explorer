@@ -5,3 +5,4 @@ CREATE TABLE IF NOT EXISTS mart.county_sleep (
     population numeric, median_income numeric, median_income_moe numeric,
     poverty_pct numeric, bachelors_plus_pct numeric, acs_matched text
 );
+ALTER TABLE mart.county_sleep ADD COLUMN IF NOT EXISTS state text;

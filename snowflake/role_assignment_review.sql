@@ -1,0 +1,43 @@
+-- One consolidated run approved under docs/FINISH.md. Never execute this file wholesale.
+-- Review as SECURITYADMIN or an authorized grants administrator.
+-- Use the existing user's exact Snowflake object NAME, not a guessed login/email.
+-- Inspect locally. Never share private account or identity data.
+--
+-- SHOW GRANTS TO USER "EXISTING_USER_NAME";
+-- SHOW GRANTS TO ROLE PUBLIC;
+-- SHOW GRANTS TO ROLE PUBLIC INCLUDE HIERARCHY;
+-- SHOW FUTURE GRANTS TO ROLE PUBLIC INCLUDE HIERARCHY;
+-- SHOW GRANTS TO ROLE SLEEP_LOADER;
+-- SHOW GRANTS TO ROLE SLEEP_BUILDER;
+-- SHOW GRANTS TO ROLE SLEEP_LOADER INCLUDE HIERARCHY;
+-- SHOW GRANTS TO ROLE SLEEP_BUILDER INCLUDE HIERARCHY;
+-- SHOW FUTURE GRANTS TO ROLE SLEEP_LOADER INCLUDE HIERARCHY;
+-- SHOW FUTURE GRANTS TO ROLE SLEEP_BUILDER INCLUDE HIERARCHY;
+-- SHOW GRANTS OF ROLE SLEEP_LOADER;
+-- SHOW GRANTS OF ROLE SLEEP_BUILDER;
+-- SHOW WAREHOUSES LIKE 'SLEEP_DEV_WH%';
+-- Compare each expanded writer to its direct grants plus reviewed PUBLIC.
+-- Investigate any unexplained row. Preserve existing user grants and defaults.
+--
+-- Stop on an unexpected recipient, existing membership, grant option, role
+-- inheritance, account administration, backup access or unrelated privileges.
+-- If temporary grants are unavailable, stop. Do not substitute permanent grants.
+--
+-- A. Only after review passes and loader OAuth verification is ready and authorized:
+-- GRANT ROLE SLEEP_LOADER TO USER "EXISTING_USER_NAME" FOR INTERVAL '30 MINUTES';
+-- SHOW GRANTS OF ROLE SLEEP_LOADER;
+-- SHOW GRANTS TO USER "EXISTING_USER_NAME";
+-- Require the intended user and a non-null expires_on within the approved window.
+--
+-- Only if approved for cleanup of this run's new membership, after disconnect:
+-- REVOKE ROLE SLEEP_LOADER FROM USER "EXISTING_USER_NAME";
+-- Verify zero loader recipients. Never revoke a pre-existing membership.
+-- B. Only after A ends, receipt is reviewed and builder OAuth verification
+-- is ready and authorized:
+-- GRANT ROLE SLEEP_BUILDER TO USER "EXISTING_USER_NAME" FOR INTERVAL '30 MINUTES';
+-- SHOW GRANTS OF ROLE SLEEP_BUILDER;
+-- SHOW GRANTS TO USER "EXISTING_USER_NAME";
+-- Check expires_on again. Only after disconnect and approval for this run's grant:
+-- REVOKE ROLE SLEEP_BUILDER FROM USER "EXISTING_USER_NAME";
+-- Verify membership is gone before continuing. Never revoke pre-existing access.
+-- No login, consent, workload execution or warehouse activation in this review.

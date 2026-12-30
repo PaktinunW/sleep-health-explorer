@@ -1,0 +1,16 @@
+# Review only. No secrets or client registration required in this template.
+insomnia:
+  target: dev_oauth
+  outputs:
+    dev_oauth:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SLEEP_DBT_SESSION_USER') }}"
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      database: SLEEP_HEALTH_DEV
+      warehouse: SLEEP_DEV_WH
+      role: SLEEP_BUILDER
+      schema: ANALYTICS
+      threads: 1
+      client_session_keep_alive: false
+      reuse_connections: true

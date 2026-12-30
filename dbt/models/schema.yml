@@ -35,3 +35,17 @@ models:
               arguments:
                 to: ref('dim_segment')
                 field: segment_key
+  - name: mart_county_sleep
+    columns:
+      - name: geoid
+        data_tests: [not_null, unique]
+      - name: state
+        data_tests: [not_null]
+  - name: mart_outreach_priority
+    columns:
+      - name: geoid
+        data_tests: [unique, not_null]
+  - name: mart_state_summary
+    columns:
+      - name: state
+        data_tests: [unique, not_null]

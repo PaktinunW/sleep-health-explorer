@@ -3,3 +3,10 @@ sources:
   - name: mart
     tables:
       - name: county_sleep
+  - name: raw
+    tables:
+      - name: cdc_places
+      - name: census_acs
+  - name: audit
+    tables:
+      - name: pipeline_runs

@@ -1,0 +1,16 @@
+# Optional standalone preview. Never sync this file to an existing service.
+services:
+  - type: web
+    name: sleep-health-v2-preview
+    runtime: python
+    branch: v2-snowflake-analytics
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:server
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.10.19"
+      - key: SLEEP_SOURCE
+        value: local

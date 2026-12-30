@@ -1,0 +1,15 @@
+insomnia:
+  target: snowflake
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SLEEP_DBT_SESSION_USER') }}"
+      authenticator: OAUTH_AUTHORIZATION_CODE
+      role: SLEEP_BUILDER
+      database: SLEEP_HEALTH_DEV
+      warehouse: SLEEP_DEV_WH
+      schema: ANALYTICS
+      threads: 1
+      client_session_keep_alive: false
+      reuse_connections: true
